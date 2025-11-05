@@ -1,0 +1,56 @@
+/* --- 1. IMPORTAR FUENTE (INTER) --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* --- 2. ESTILOS GLOBALES --- */
+body {
+    font-family: 'Inter', sans-serif;
+    /* 
+       Este color de fondo es un gris muy claro (Tailwind Zinc 100) 
+       que funciona bien con las tarjetas blancas.
+    */
+    background-color: #f4f4f5; 
+}
+
+/* --- 3. CLASES PERSONALIZADAS (EMI) --- */
+
+/* Estilo base para las tarjetas blancas */
+.card {
+    background-color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Paleta de colores AZUL EMI */
+.emi-blue { 
+    color: #004aad; 
+}
+.bg-emi-blue { 
+    background-color: #004aad; 
+}
+.hover-bg-emi-blue-dark:hover { 
+    background-color: #003a85; /* Un azul más oscuro para el efecto hover */
+}
+.border-emi-blue { 
+    border-color: #004aad; 
+}
+.ring-emi-blue:focus { 
+    ring-color: #004aad; 
+}
+.bg-emi-blue-light { 
+    background-color: #e5f1ff; /* Azul muy claro para fondos de detalles */
+}
+
+/* Paleta de colores AMARILLO EMI */
+.emi-yellow { 
+    color: #fcc603; 
+}
+.bg-emi-yellow { 
+    background-color: #fcc603; 
+}
+.hover-bg-emi-yellow-dark:hover { 
+    background-color: #daa900; /* Un amarillo más oscuro para el efecto hover */
+}

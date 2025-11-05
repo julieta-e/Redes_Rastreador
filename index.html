@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreador de IP - Redes EMI</title>
+    
+    <!-- Carga de Tailwind CSS (Base de estilos) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carga de Font Awesome (Iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- =================================================== -->
+    <!-- ENLACE A NUESTRA HOJA DE ESTILOS PERSONALIZADA -->
+    <link rel="stylesheet" href="style.css">
+    <!-- =================================================== -->
+
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div id="app" class="max-w-7xl mx-auto">
+
+        <!-- Encabezado de la Aplicación -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">
+                <i class="fas fa-shield-alt emi-blue mr-2"></i>RASTREADOR DE IP
+            </h1>
+            <p class="text-gray-600 text-lg">Análisis de Redes: Localización de IP y Geolocalización.</p>
+            <p class="text-sm text-gray-500 mt-2" id="user-info">Usuario: user_demo (ID: 1)</p>
+        </header>
+
+        <!-- Sección de Búsqueda de IP -->
+        <section class="card p-6 md:p-8 rounded-xl shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Buscar Dirección IP</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text" id="ip-input" placeholder="Ej: 8.8.8.8"
+                       class="md:col-span-2 flex-grow p-3 border border-gray-300 rounded-lg focus:ring-emi-blue focus:border-emi-blue transition duration-150"
+                       aria-label="Dirección IP a rastrear">
+                <button id="lookup-button"
+                        class="px-6 py-3 bg-emi-blue text-white font-semibold rounded-lg shadow-md hover-bg-emi-blue-dark transition duration-300 ease-in-out transform hover:scale-[1.01]">
+                    Rastrear IP
+                </button>
+            </div>
+             <div class="mt-4 text-center">
+                 <button id="track-me-button"
+                    class="px-6 py-3 bg-emi-yellow text-black font-semibold rounded-lg shadow-md hover-bg-emi-yellow-dark transition duration-300 ease-in-out transform hover:scale-[1.01]">
+                    <i class="fas fa-map-marker-alt mr-2"></i>Rastrear mi Ubicación
+                </button>
+            </div>
+            <div id="message-box" class="mt-3 p-3 bg-yellow-100 text-yellow-800 rounded-lg hidden"></div>
+            <div id="loading-spinner" class="mt-4 text-center hidden">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-emi-blue mx-auto"></div>
+                <p class="emi-blue mt-2 font-semibold">Analizando red...</p>
+            </div>
+        </section>
+
+        <!-- Contenedor Principal de Resultados e Historial -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Columna de Resultados Actuales (Izquierda) -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Resultados de IP -->
+                <section class="card p-6 md:p-8 rounded-xl">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Detalles de IP Pública</h2>
+                    <div id="ip-details" class="space-y-4">
+                        <p class="text-gray-500">Introduce una IP o usa el botón "Rastrear mi Ubicación".</p>
+                    </div>
+                </section>
+                
+                <!-- Resultados de Geolocalización -->
+                <section class="card p-6 md:p-8 rounded-xl">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Detalles de Geolocalización (Dispositivo)</h2>
+                    <div id="geolocation-details" class="space-y-4">
+                        <p class="text-gray-500">Haz clic en "Rastrear mi Ubicación" para activar el GPS/Wi-Fi. (Se te pedirá permiso).</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Columna de Historial (Derecha) -->
+            <div>
+                <section class="card p-6 md:p-8 rounded-xl h-full">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Historial (Base de Datos) <span id="history-count" class="text-sm font-normal emi-blue">(0)</span></h2>
+                    <div id="history-list" class="space-y-3 max-h-[500px] overflow-y-auto">
+                        <p class="text-gray-500 text-sm italic">Cargando historial...</p>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Enlace al script JS (La lógica de la aplicación) -->
+    <!-- Este archivo (app.js) te lo di en la respuesta anterior -->
+    <script src="app.js" defer></script>
+</body>
+</html>
